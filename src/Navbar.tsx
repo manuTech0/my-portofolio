@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { componentsRef } from "./lib/types";
 import type React from "react";
-import { motion } from "framer-motion"
 import { useTranslation } from "react-i18next"
 import LanguageToggle from "./components/LanguageToggle"
 
@@ -23,12 +22,7 @@ export default function Navbar({ componentsRef, scrollToComponents }: {
     const { t } = useTranslation()
 
     return (
-        <motion.div 
-            className="h-10 flex justify-end items-center md:mx-10 sm:mx-0"
-            initial={{ y:-50, opacity: 0 }}
-            animate={{ y:0, opacity: 100 }}
-            transition={{ duration: 0.5 }}
-        >
+        <div className="h-10 flex justify-end items-center md:mx-10 sm:mx-0 animate-in fade-in slide-in-from-top-4 duration-500 motion-reduce:animate-none">
             <ul className="flex justify-around gap-4 text-md items-center text-white font-action">
                 <NavItem onClick={() => scrollToComponents(componentsRef.homeRef)}>{t("nav.home")}</NavItem>
                 <NavItem onClick={() => scrollToComponents(componentsRef.aboutRef)}>{t("nav.about")}</NavItem>
@@ -38,6 +32,6 @@ export default function Navbar({ componentsRef, scrollToComponents }: {
                     <LanguageToggle />
                 </li>
             </ul>
-        </motion.div>
+        </div>
     )
 }

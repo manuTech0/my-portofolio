@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo } from "react";
-import { motion, type HTMLMotionProps } from "framer-motion";
 
-type AdaptiveImageProps = HTMLMotionProps<"img"> & {
+type AdaptiveImageProps = React.ImgHTMLAttributes<HTMLImageElement> & {
   baseName: string;
   alt: string;
   width?: number;
@@ -9,7 +8,6 @@ type AdaptiveImageProps = HTMLMotionProps<"img"> & {
   priority?: boolean;
 };
 
-// Helper untuk get correct source berdasarkan width
 const getSourceForWidth = (width: number) => {
   if (width <= 600) return 360;
   if (width <= 1200) return 600;
@@ -24,9 +22,9 @@ const AdaptiveImage: React.FC<AdaptiveImageProps> = ({
   height = 1440,
   priority = false,
   style,
+  className,
   ...rest
 }) => {
-  // Memoize sources object
   const sources = useMemo(() => ({
     360: `/${baseName}-360.webp`,
     600: `/${baseName}-600.webp`,
@@ -34,50 +32,32 @@ const AdaptiveImage: React.FC<AdaptiveImageProps> = ({
     1440: `/${baseName}-1440.webp`,
   }), [baseName]);
 
-  // Memoize srcSet string
   const srcSet = useMemo(() => 
     `${sources[360]} 360w, ${sources[600]} 600w, ${sources[1354]} 1354w, ${sources[1440]} 1440w`,
     [sources]
   );
 
-  // Determine initial source based on viewport
   const initialSrc = useMemo(() => {
     if (typeof window === 'undefined') return sources[1440];
-    const sourceKey = getSourceForWidth(window.innerWidth);
-    return sources[sourceKey];
+    return sources[getSourceForWidth(window.innerWidth)];
   }, [sources]);
 
-  // Preload image if priority - menggunakan native browser preload
   useEffect(() => {
     if (!priority) return;
-
-    const sourceKey = getSourceForWidth(window.innerWidth);
-    const preloadHref = sources[sourceKey];
-
-    // Check if already preloaded
+    const preloadHref = sources[getSourceForWidth(window.innerWidth)];
     const existingLink = document.querySelector(`link[rel="preload"][href="${preloadHref}"]`);
     if (existingLink) return;
-
-    // Create preload link dengan proper attributes
     const link = document.createElement("link");
     link.rel = "preload";
     link.as = "image";
     link.href = preloadHref;
     link.type = "image/webp";
-    
-    // Add to head
     document.head.appendChild(link);
-
-    // Cleanup function
-    return () => {
-      if (document.head.contains(link)) {
-        document.head.removeChild(link);
-      }
-    };
+    return () => { if (document.head.contains(link)) document.head.removeChild(link); };
   }, [sources, priority]);
 
   return (
-    <motion.img
+    <img
       {...rest}
       alt={alt}
       src={initialSrc}
@@ -88,10 +68,8 @@ const AdaptiveImage: React.FC<AdaptiveImageProps> = ({
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       fetchPriority={priority ? "high" : "auto"}
-      style={{
-        objectFit: "cover",
-        ...style,
-      }}
+      className={className}
+      style={{ objectFit: "cover", ...style }}
     />
   );
 };

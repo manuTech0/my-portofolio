@@ -23,7 +23,8 @@ export function EditableField(props: Props) {
                             setIsEditing(false)
                         }}
                         onKeyDown={(e) => {
-                            if(e.key == "Enter") {
+                            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                                e.preventDefault()
                                 setIsEditing(false)
                             }
                         }}

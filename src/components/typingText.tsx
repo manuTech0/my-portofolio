@@ -1,5 +1,4 @@
-import { useEffect } from "react"
-import { motion, type Variants, useAnimation } from "framer-motion"
+import { useEffect, useMemo, useState } from "react"
 
 interface TypingProps {
   text: string
@@ -16,45 +15,37 @@ export default function TypingText({
   reverse = false,
   delay = 0,
 }: TypingProps) {
-  const letters = text.split("").map((c) => (c === " " ? "\u00A0" : c))
-  const controls = useAnimation()
-
-  const letterVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: (i: number) => ({
-      opacity: 1,
-      transition: {
-        delay:
-          delay +
-          (reverse
-            ? duration * (letters.length - i - 1)
-            : duration * i),
-      },
-    }),
-  }
+  const letters = useMemo(() => text.split("").map((c) => (c === " " ? "\u00A0" : c)), [text])
+  const [reduceMotion, setReduceMotion] = useState(false)
 
   useEffect(() => {
-    controls.start(inView ? "visible" : "hidden")
-  }, [inView, controls])
+    const mql = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const onChange = (e: MediaQueryListEvent) => setReduceMotion(e.matches)
+    setReduceMotion(mql.matches)
+    mql.addEventListener("change", onChange)
+    return () => mql.removeEventListener("change", onChange)
+  }, [])
 
   return (
-    <motion.span
-      initial="hidden"
-      animate={controls}
-      className="inline-block overflow-hidden"
-    >
-      {letters.map((letter, i) => (
-        <motion.span
-          key={i}
-          variants={letterVariants}
-          custom={i}
-          initial="hidden"
-          animate={controls}
-          className="inline-block"
-        >
-          {letter}
-        </motion.span>
-      ))}
-    </motion.span>
+    <span className="inline-block overflow-hidden" aria-label={text}>
+      {letters.map((letter, i) => {
+        const step = reverse ? letters.length - i - 1 : i
+        const visible = inView || reduceMotion
+        return (
+          <span
+            key={`${i}-${letter}`}
+            aria-hidden="true"
+            className="inline-block transition-[opacity,transform] duration-200 ease-out"
+            style={{
+              opacity: visible ? 1 : 0,
+              transform: visible ? "translate3d(0,0,0)" : "translate3d(0,0.25em,0)",
+              transitionDelay: visible && !reduceMotion ? `${delay * 1000 + step * duration * 1000}ms` : "0ms",
+            }}
+          >
+            {letter}
+          </span>
+        )
+      })}
+    </span>
   )
 }

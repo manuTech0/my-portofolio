@@ -35,18 +35,18 @@
     "hardware": "Hardware Troubleshooting"
   },
   "projects": {
-    "todo": {
-      "alt": "Proyek aplikasi daftar tugas",
-      "title": "Aplikasi Todo List",
-      "description": "Aplikasi manajemen tugas dengan dukungan guest mode dan autentikasi pengguna. Dilengkapi GraphQL API, OAuth, email dan password login, operasi CRUD, serta sinkronisasi data antarperangkat."
-    },
-    "blog": {
-      "alt": "Proyek aplikasi blog",
-      "title": "Aplikasi Blog",
-      "description": "Platform penerbitan konten yang terintegrasi dengan GraphQL API. Memiliki sistem role-based access control, panel administrasi, dan dukungan Markdown untuk pengelolaan konten."
-    },
     "prev": "Halaman sebelumnya",
-    "next": "Halaman berikutnya"
+    "next": "Halaman berikutnya",
+    "openPreview": "Buka pratinjau",
+    "closePreview": "Tutup pratinjau",
+    "previewLoading": "Memuat pratinjau...",
+    "previewError": "Pratinjau tidak dapat dimuat. Buka proyek secara langsung.",
+    "openProject": "Buka proyek",
+    "elysiaRack": {
+      "alt": "Pratinjau halaman elysia-rack",
+      "title": "elysia-rack",
+      "description": "Satu panggilan rack() di aplikasi Elysia mengubah model Drizzle atau Prisma menjadi rute REST dan QUERY, pencarian, validasi, otorisasi, metadata OpenAPI, serta panel admin React."
+    }
   },
   "contact": {
     "myContact": "Kontak Saya",

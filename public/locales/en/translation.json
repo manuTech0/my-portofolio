@@ -35,18 +35,18 @@
     "hardware": "Hardware Troubleshooting"
   },
   "projects": {
-    "todo": {
-      "alt": "Todo list application project",
-      "title": "Todo List Application",
-      "description": "A task management application with guest mode and user authentication. Features a GraphQL API, OAuth, email and password login, CRUD operations, and cross-device data synchronization."
-    },
-    "blog": {
-      "alt": "Blog application project",
-      "title": "Blog Application",
-      "description": "A content publishing platform integrated with a GraphQL API. Includes role-based access control, an administration panel, and Markdown support for content management."
-    },
     "prev": "Previous page",
-    "next": "Next page"
+    "next": "Next page",
+    "openPreview": "Open preview",
+    "closePreview": "Close preview",
+    "previewLoading": "Loading preview...",
+    "previewError": "Preview could not be loaded. Open the project directly.",
+    "openProject": "Open project",
+    "elysiaRack": {
+      "alt": "elysia-rack landing page preview",
+      "title": "elysia-rack",
+      "description": "One rack() call in your Elysia app turns a Drizzle or Prisma model into REST and QUERY routes, search, validation, authorization, OpenAPI metadata, and a React admin panel."
+    }
   },
   "contact": {
     "myContact": "Get in Touch",

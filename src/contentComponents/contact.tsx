@@ -4,8 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form"
 import { Button } from "@/components/ui/button"
 import { Github, LinkedinIcon, Mail, PhoneCall, type LucideIcon } from "lucide-react"
-import { motion } from "framer-motion"
-import { useInView } from "react-cool-inview"
+import { useInView } from "@/lib/useInView"
 import { EditableField } from "@/components/editableField"
 import { Turnstile } from "@marsidev/react-turnstile"
 import { useCallback, useEffect, useState } from "react"
@@ -55,29 +54,19 @@ const ContactItem = ({ label, icon: Icon, value, href }: {
 }) => (
   <li>
     <ol className="flex flex-col mt-2">
-      <motion.li
-        className="flex items-center justify-start md:justify-end gap-2"
-        initial={{ x: -50, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
+      <li className="flex items-center justify-start md:justify-end gap-2">
         {label} <Icon size={16} />
-      </motion.li>
-      <motion.li
-        className="text-yellow-100"
-        initial={{ x: -100, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-      >
+      </li>
+      <li className="text-yellow-100">
         <a
           href={href}
           target="_blank"
           rel="noreferrer"
-          className={`underline hover:decoration-yellow-500 cursor-pointer`}
+          className="underline hover:decoration-yellow-500 cursor-pointer"
         >
           {value}
         </a>
-      </motion.li>
+      </li>
     </ol>
   </li>
 )
@@ -97,7 +86,7 @@ function createIdempotencyKey(): string {
 
 export default function Contact(props: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>) {
   const { t } = useTranslation()
-  const { observe } = useInView({ threshold: 0.3 })
+  const { observe, inView } = useInView({ threshold: 0.3 })
 
   const form = useForm<ContactFormData>({
     resolver: zodResolver(buildContactSchema(t)),
@@ -254,7 +243,7 @@ export default function Contact(props: React.DetailedHTMLProps<React.HTMLAttribu
 
   return (
     <section {...props} className="min-h-full flex justify-center items-center">
-      <div className="flex justify-center flex-col sm:flex-row items-stretch h-full w-full" ref={observe}>
+      <div ref={observe} data-visible={inView} className="reveal flex justify-center flex-col sm:flex-row items-stretch h-full w-full">
         {/* Contact Information Section */}
         <div className="flex-1 border-gray-500 border-b md:border-b-0 md:border-e p-4">
           <h2 className="md:text-right text-2xl">

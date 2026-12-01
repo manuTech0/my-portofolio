@@ -6,9 +6,9 @@ import { I18nextProvider, initReactI18next } from "react-i18next"
 import Contact from "./contact"
 import en from "../../public/locales/en/translation.json"
 
-// Mock react-cool-inview (IntersectionObserver not available in jsdom)
-vi.mock("react-cool-inview", () => ({
-  useInView: () => ({ observe: () => {} }),
+// Mock local inView hook (IntersectionObserver not available in jsdom)
+vi.mock("@/lib/useInView", () => ({
+  useInView: () => ({ observe: () => {}, inView: true }),
 }))
 
 vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "test-site-key")

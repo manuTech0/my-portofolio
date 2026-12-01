@@ -13,7 +13,6 @@ import Navbar from "./Navbar";
 import ShootingStars from "./components/ShootingStars";
 import LanguageToggle from "./components/LanguageToggle";
 import { GithubIcon, Loader, Mail } from "lucide-react";
-import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import type { componentsRef } from "./lib/types";
@@ -79,9 +78,10 @@ function App() {
   const scrollToComponents = useCallback((ref: React.RefObject<HTMLElement | null>) => {
     if (!ref.current) return;
     const targetY = ref.current.getBoundingClientRect().top + window.scrollY;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({
       top: targetY - 50,
-      behavior: "smooth"
+      behavior: reduceMotion ? "auto" : "smooth"
     });
   }, []);
 
@@ -229,8 +229,8 @@ function App() {
         {!readyToShow ? (
           <LoadingScreen />
         ) : (
-          <motion.div
-            className="h-dvh w-full px-10 pb-7 pt-5 flex flex-col"
+          <div
+            className="h-dvh w-full px-10 pb-7 pt-5 flex flex-col animate-in fade-in duration-500 motion-reduce:animate-none"
             style={{ backgroundImage: `url("/corner-ts.svg")`, backgroundRepeat: "no-repeat" }}
           >
             <div
@@ -279,29 +279,24 @@ function App() {
               </Suspense>
             </div>
 
-            <motion.div
-              className="flex justify-start items-end"
-              initial={{ y: 50, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.5 }}
-            >
+            <div className="flex justify-start items-end animate-in fade-in slide-in-from-bottom-4 duration-500 motion-reduce:animate-none">
               <ul className="flex justify-around gap-4 mb-2 text-md items-center me-4 text-gray-700">
                 <li className="md:hidden">
                   <LanguageToggle className="border-gray-700 border-b-2 hover:text-yellow-400 cursor-pointer text-gray-700 uppercase" />
                 </li>
-                <li className="border-gray-700 border-b-2 hover:text-yellow-400 cursor-pointer transform-gpu hover:-translate-y-2">
+                <li className="border-gray-700 border-b-2 hover:text-yellow-400 cursor-pointer transform-gpu transition-transform duration-200 hover:-translate-y-2">
                   <a href="https://github.com/manuTech0" target="_blank" title={t("social.github")} aria-label={t("social.github")}>
                     <GithubIcon />
                   </a>
                 </li>
-                <li className="border-gray-700 border-b-2 hover:text-yellow-400 cursor-pointer transform-gpu hover:-translate-y-2">
+                <li className="border-gray-700 border-b-2 hover:text-yellow-400 cursor-pointer transform-gpu transition-transform duration-200 hover:-translate-y-2">
                   <a href="mailto:maulananurfanoto10@gmail.com" target="_blank" title={t("social.email")} aria-label={t("social.email")}>
                     <Mail />
                   </a>
                 </li>
               </ul>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
       </div>
     </>
